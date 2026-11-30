@@ -1,2 +1,4 @@
 test.js
 *.vsix
+icon.aseprite
+.gitignore
