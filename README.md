@@ -1,7 +1,7 @@
 # Git Progress
 
-[![Version](https://img.shields.io/visual-studio-marketplace/v/noirmoon.git-progress)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/noirmoon.git-progress)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
+[![Version](https://vsmarketplacebadges.dev/version/noirmoon.git-progress.svg)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/noirmoon.git-progress.svg)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
 
 **[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)**
 
