@@ -3,7 +3,7 @@
   "displayName": "Git Progress",
   "description": "Commit, push and pull with live progress: percent, transfer rate, ETA, current hook, and streamed git output.",
   "icon": "icon.png",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "noirmoon",
   "license": "MIT",
   "repository": {

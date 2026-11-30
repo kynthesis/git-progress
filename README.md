@@ -7,9 +7,7 @@
 
 Commit, pull and push with live progress in VS Code. This matters most when a commit or push takes a long time.
 
-![Push progress notification with percent, speed and ETA](images/notification.jpg)
-
-![Status bar progress bar while pushing](images/statusbar.jpg)
+![A 20 MB push: the notification and the status bar count up from 4% to "Pushed in 1m 02s", with speed and ETA](images/demo.gif)
 
 ## Why I built this
 
