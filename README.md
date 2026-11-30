@@ -11,6 +11,10 @@ Commit, pull and push with live progress in VS Code. This matters most when a co
 14s · Writing objects 45% (812/1804) · 2.10 MiB/s · ETA 17s
 ```
 
+## Why I built this
+
+Commits, pulls and pushes in VS Code would sometimes hang on me, and I couldn't tell whether a hook was still running, GPG was waiting for my passphrase, or git itself had stalled. I looked for an extension that showed what git was doing, didn't find one, and wrote this instead.
+
 ## What you see
 
 - **Push / pull:** git's own percent, transfer rate, and an ETA based on the current step's speed.
