@@ -7,9 +7,9 @@
 
 Commit, pull and push with live progress in VS Code. This matters most when a commit or push takes a long time.
 
-```
-14s · Writing objects 45% (812/1804) · 2.10 MiB/s · ETA 17s
-```
+![Push progress notification with percent, speed and ETA](images/notification.jpg)
+
+![Status bar progress bar while pushing](images/statusbar.jpg)
 
 ## Why I built this
 
@@ -19,7 +19,7 @@ Commits, pulls and pushes in VS Code would sometimes hang on me, and I couldn't 
 
 - **Push / pull:** git's own percent, transfer rate, and an ETA based on the current step's speed.
 - **Commit:** which hook is running (pre-commit, lint-staged, husky, gpg, LFS), with an ETA based on how long your last 10 commits in that repo took.
-- **Status bar:** the ✓✓ ☁↓ ☁↑ buttons at the bottom left show a spinner and live status while git runs.
+- **Status bar:** the ✓✓ ☁↓ ☁↑ buttons at the bottom left turn into a progress bar with percent and ETA while git runs, e.g. `Pushing ▰▰▰▰▱▱▱▱▱▱ 47% ETA 31s`. Hover it for the full details.
 - **Output panel:** "Git Progress" holds the full output of git and its hooks. Cancel stops the git command.
 
 ## Use

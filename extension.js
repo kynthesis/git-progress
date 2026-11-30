@@ -1,6 +1,6 @@
 const vscode = require('vscode');
 const { spawn } = require('child_process');
-const { parseProgress, phaseEta, median, fmt } = require('./progress');
+const { parseProgress, phaseEta, median, fmt, textBar } = require('./progress');
 
 // Git's trace line for a spawned process (hooks, gpg, lfs, ssh...), e.g. "trace: run_command: .husky/_/pre-commit"
 const RUN_CMD = /trace: run_command: (.+)$/;
@@ -38,6 +38,7 @@ async function run(op, context, out, item) {
   } finally {
     item.busy = false;
     item.text = icon;
+    item.tooltip = `Git ${op} with progress`;
   }
 }
 
@@ -93,7 +94,11 @@ async function runGit(op, context, out, item) {
           const increment = target > bar ? target - bar : undefined;
           if (increment) bar = target;
           progress.report({ message: parts.join(' · '), increment });
-          item.text = `$(sync~spin) ${title} ${parts.slice(0, 2).join(' · ')}${eta != null ? ` · ETA ${fmt(eta)}` : ''}`;
+          const pct = git ? git.pct : expected ? Math.round(bar) : null;
+          const status = [title, pct != null ? `${textBar(pct)} ${pct}%` : fmt(elapsed)];
+          if (eta != null) status.push(`ETA ${fmt(eta)}`);
+          item.text = `$(sync~spin) ${status.join(' ')}`;
+          item.tooltip = parts.join(' · ');
         };
 
         const child = spawn('git', args, {

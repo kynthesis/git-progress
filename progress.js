@@ -27,4 +27,10 @@ function fmt(ms) {
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
 }
 
-module.exports = { parseProgress, phaseEta, median, fmt };
+// 10-cell text bar for the status bar, e.g. 45 -> "▰▰▰▰▱▱▱▱▱▱"
+function textBar(pct, cells = 10) {
+  const filled = Math.max(0, Math.min(cells, Math.floor((pct / 100) * cells)));
+  return '▰'.repeat(filled) + '▱'.repeat(cells - filled);
+}
+
+module.exports = { parseProgress, phaseEta, median, fmt, textBar };

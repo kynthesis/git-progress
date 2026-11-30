@@ -1,5 +1,10 @@
 const assert = require('assert');
-const { parseProgress, phaseEta, median, fmt } = require('./progress');
+const { parseProgress, phaseEta, median, fmt, textBar } = require('./progress');
+
+assert.strictEqual(textBar(45), '▰▰▰▰▱▱▱▱▱▱');
+assert.strictEqual(textBar(0), '▱▱▱▱▱▱▱▱▱▱');
+assert.strictEqual(textBar(100), '▰▰▰▰▰▰▰▰▰▰');
+assert.strictEqual(textBar(150), '▰▰▰▰▰▰▰▰▰▰');
 
 assert.deepStrictEqual(parseProgress('Writing objects:  45% (9/20), 1.20 MiB | 500.00 KiB/s'), {
   phase: 'Writing objects', pct: 45, done: 9, total: 20, rate: '500.00 KiB/s',
