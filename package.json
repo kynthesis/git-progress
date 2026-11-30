@@ -1,0 +1,78 @@
+{
+  "name": "git-progress",
+  "displayName": "Git Progress",
+  "description": "Commit, push and pull with live progress: percent, transfer rate, ETA, current hook, and streamed git output.",
+  "version": "0.2.0",
+  "publisher": "noirmoon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kynthesis/git-progress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kynthesis/git-progress/issues"
+  },
+  "homepage": "https://github.com/kynthesis/git-progress#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "main": "./extension.js",
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitProgress.commit",
+        "title": "Commit with Progress",
+        "category": "Git",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "gitProgress.push",
+        "title": "Push with Progress",
+        "category": "Git",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitProgress.pull",
+        "title": "Pull with Progress",
+        "category": "Git",
+        "icon": "$(cloud-download)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "gitProgress.commit",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        },
+        {
+          "command": "gitProgress.pull",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        },
+        {
+          "command": "gitProgress.push",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "gitProgress.commit",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "scmRepository"
+      }
+    ]
+  }
+}
