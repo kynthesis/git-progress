@@ -4,7 +4,7 @@ const { parseProgress, phaseEta, median, fmt, textBar } = require('./progress');
 
 // Git's trace line for a spawned process (hooks, gpg, lfs, ssh...), e.g. "trace: run_command: .husky/_/pre-commit"
 const RUN_CMD = /trace: run_command: (.+)$/;
-const TRACE = /^\d\d:\d\d:\d\d\.\d+ \S+ +trace: /;
+const TRACE = /^\d\d:\d\d:\d\d\.\d+ +\S+\.c:\d+ /; // any GIT_TRACE line: "23:41:24.830333 run-command.c:1604 ..."
 const HISTORY = 10; // past durations kept per op per repo for the time-based ETA
 
 const OPS = {
@@ -49,8 +49,9 @@ async function runGit(op, context, out, item) {
   if (!repo) return vscode.window.showErrorMessage('No git repository open.');
 
   const message = needsMessage ? repo.inputBox.value.trim() : undefined;
-  if (needsMessage && !message) {
-    return vscode.window.showWarningMessage('Type a commit message in the Source Control input box first.');
+  // Nothing staged or no message: hand off to the built-in commit so its smart-commit / message prompts still work.
+  if (needsMessage && (!message || repo.state.indexChanges.length === 0)) {
+    return vscode.commands.executeCommand('git.commit');
   }
 
   const cwd = repo.rootUri.fsPath;

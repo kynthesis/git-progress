@@ -24,9 +24,9 @@ Commits, pulls and pushes in VS Code would sometimes hang on me, and I couldn't 
 
 ## Use
 
-- Click the buttons in the status bar or in the Source Control title bar.
+- **Commit:** type your message in the Source Control box and press `Ctrl+Enter` (`Cmd+Enter` on Mac) as usual. Git Progress runs the commit and shows its progress. With nothing staged or no message, the built-in commit runs instead, so its prompts still work. Turn this off with the `gitProgress.commitShortcut` setting.
+- **Pull / push:** click ☁↓ or ☁↑ in the status bar or the Source Control title bar. VS Code's own Sync button can't be taken over by an extension, so it still runs without progress.
 - Or run **Git: Commit / Pull / Push with Progress** from the command palette.
-- `Ctrl+Alt+Enter` (`Cmd+Alt+Enter` on Mac) commits with the message typed in the Source Control box.
 
 ## Limits
 

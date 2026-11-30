@@ -3,7 +3,7 @@
   "displayName": "Git Progress",
   "description": "Commit, push and pull with live progress: percent, transfer rate, ETA, current hook, and streamed git output.",
   "icon": "icon.png",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "noirmoon",
   "license": "MIT",
   "repository": {
@@ -67,12 +67,28 @@
         }
       ]
     },
+    "configuration": {
+      "title": "Git Progress",
+      "properties": {
+        "gitProgress.commitShortcut": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ctrl+Enter (Cmd+Enter on Mac) in the Source Control message box commits with Git Progress instead of the built-in commit. With nothing staged, it falls back to the built-in commit."
+        }
+      }
+    },
     "keybindings": [
       {
         "command": "gitProgress.commit",
         "key": "ctrl+alt+enter",
         "mac": "cmd+alt+enter",
         "when": "scmRepository"
+      },
+      {
+        "command": "gitProgress.commit",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "scmRepository && scmProvider == git && !suggestWidgetVisible && config.gitProgress.commitShortcut"
       }
     ]
   }
