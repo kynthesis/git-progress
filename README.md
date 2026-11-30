@@ -1,5 +1,10 @@
 # Git Progress
 
+[![Version](https://img.shields.io/visual-studio-marketplace/v/noirmoon.git-progress)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/noirmoon.git-progress)](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)
+
+**[Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=noirmoon.git-progress)**
+
 Commit, pull and push with live progress in VS Code. This matters most when a commit or push takes a long time.
 
 ```
